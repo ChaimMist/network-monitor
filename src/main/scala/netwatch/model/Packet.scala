@@ -1,5 +1,7 @@
 package netwatch.model
 
+import io.circe.Codec
+
 case class Packet(timestamp: Long,
                   direction: Direction,
                   srcIp: String,
@@ -9,7 +11,7 @@ case class Packet(timestamp: Long,
                   srcPort: Option[Int],
                   dstPort: Option[Int],
                   dnsQuery: Option[String],
-                  dnsAnswers: List[String] = Nil) {
+                  dnsAnswers: List[String] = Nil) derives Codec.AsObject {
   def remoteIp: String = direction match {
     case Direction.Inbound | Direction.Unknown => srcIp
     case Direction.Outbound | Direction.Internal => dstIp
@@ -17,7 +19,7 @@ case class Packet(timestamp: Long,
 }
 
 
-sealed trait Direction
+sealed trait Direction derives Codec.AsObject
 object Direction {
   case object Inbound extends Direction
   case object Outbound extends Direction
@@ -26,7 +28,7 @@ object Direction {
 
 }
 
-sealed trait Protocol
+sealed trait Protocol derives Codec.AsObject
 object Protocol {
   case object TCP extends Protocol
   case object UDP extends Protocol

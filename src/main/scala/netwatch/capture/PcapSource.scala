@@ -9,7 +9,6 @@ import org.pcap4j.core.{PcapHandle, PcapNetworkInterface}
 import scala.concurrent.TimeoutException
 
 
-
 object PcapSource {
 
   def apply(networkInterface: PcapNetworkInterface, myIps: Set[String]): Source[Packet, NotUsed] = {
@@ -20,16 +19,16 @@ object PcapSource {
     )
   }
 
-    private def nextPacket(handle: PcapHandle, myIps: Set[String]): Packet = {
-      var result: Option[Packet] = None
+  private def nextPacket(handle: PcapHandle, myIps: Set[String]): Packet = {
+    var result: Option[Packet] = None
 
-      while (result.isEmpty) {
-        try {
-          result = PacketDecoder.decode(handle.getNextPacketEx, handle.getTimestamp.getTime, handle.getOriginalLength, myIps)
-        } catch {
-          case _: TimeoutException =>
-        }
+    while (result.isEmpty) {
+      try {
+        result = PacketDecoder.decode(handle.getNextPacketEx, handle.getTimestamp.getTime, handle.getOriginalLength, myIps)
+      } catch {
+        case _: TimeoutException =>
       }
-      result.get
     }
+    result.get
+  }
 }

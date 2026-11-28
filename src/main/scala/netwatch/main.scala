@@ -1,4 +1,5 @@
 package netwatch
+import io.circe.syntax.*
 
 import netwatch.analysis.Analysis
 import netwatch.capture.{NetworkInterfaces, PcapSource}
@@ -15,10 +16,10 @@ def main(): Unit = {
 
   NetworkInterfaces.findCaptureInterface match {
     case Some(networkInterface) =>
-      val myIps: Set[String] = NetworkInterfaces.getMyIps(networkInterface)
+      val myIps: Set[String] = NetworkInterfaces.getInterfaceIps(networkInterface)
       val source = PcapSource(networkInterface, myIps)
-//      val future = source.groupedWithin(1, 200.seconds).runForeach(seqPacket => printPacketsSummary(seqPacket.toList))
-      val future = source.filter(packet=> packet.dnsQuery.isDefined).runForeach(packet => println(packet))
+//      val future = source.groupedWithin(1000, 1.seconds).runForeach(seqPacket => printPacketsSummary(seqPacket.toList))
+      val future = source.runForeach(packet => println(packet.asJson.noSpaces))
       future.onComplete {
         case scala.util.Failure(error) =>
           println(s"Stream Failed: ${error}")
