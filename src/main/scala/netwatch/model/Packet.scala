@@ -1,3 +1,5 @@
+package netwatch.model
+
 case class Packet(timestamp: Long,
                   direction: Direction,
                   srcIp: String,

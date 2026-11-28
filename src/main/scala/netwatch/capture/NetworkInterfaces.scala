@@ -1,3 +1,5 @@
+package netwatch.capture
+
 import org.pcap4j.core.{PcapNetworkInterface, Pcaps}
 
 import java.net.Inet4Address

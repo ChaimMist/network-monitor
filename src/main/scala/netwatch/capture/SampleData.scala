@@ -1,3 +1,7 @@
+package netwatch.capture
+
+import netwatch.model.{Direction, Packet, Protocol}
+
 object SampleData {
   private val myIp: String = "192.168.1.100"
   private val dnsServer: String = "1.1.1.1"

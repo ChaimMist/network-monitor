@@ -1,3 +1,7 @@
+package netwatch.simulation
+
+import netwatch.capture.SampleData
+import netwatch.model.Packet
 import org.apache.pekko.NotUsed
 import org.apache.pekko.stream.scaladsl.Source
 

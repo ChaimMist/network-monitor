@@ -1,3 +1,6 @@
+package netwatch.capture
+
+import netwatch.model.Packet
 import org.apache.pekko.NotUsed
 import org.apache.pekko.stream.scaladsl.Source
 import org.pcap4j.core.PcapNetworkInterface.PromiscuousMode
