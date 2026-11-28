@@ -5,9 +5,6 @@ import netwatch.analysis.Analysis
 import netwatch.capture.{NetworkInterfaces, PcapSource}
 import netwatch.model.Packet
 import org.apache.pekko.actor.ActorSystem
-import org.apache.pekko.actor.Status.Success
-
-import scala.concurrent.duration.DurationInt
 
 @main
 def main(): Unit = {
@@ -22,7 +19,7 @@ def main(): Unit = {
       val future = source.runForeach(packet => println(packet.asJson.noSpaces))
       future.onComplete {
         case scala.util.Failure(error) =>
-          println(s"Stream Failed: ${error}")
+          println(s"Stream Failed: $error")
           error.printStackTrace()
           system.terminate()
         case scala.util.Success(_) =>
