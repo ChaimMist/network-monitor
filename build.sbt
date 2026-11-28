@@ -8,3 +8,8 @@ lazy val root = (project in file("."))
   )
 
 libraryDependencies += "org.apache.pekko" %% "pekko-stream" % "1.2.1"
+libraryDependencies ++= Seq(
+  "org.pcap4j"       % "pcap4j-core"                 % "1.8.2",
+  "org.pcap4j"       % "pcap4j-packetfactory-static" % "1.8.2",
+  "net.java.dev.jna" % "jna"                         % "5.14.0"
+)

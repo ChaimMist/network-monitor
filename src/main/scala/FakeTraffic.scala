@@ -1,5 +1,4 @@
 import org.apache.pekko.NotUsed
-import org.apache.pekko.stream.OverflowStrategy
 import org.apache.pekko.stream.scaladsl.Source
 
 import scala.concurrent.duration.*

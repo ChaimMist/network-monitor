@@ -1,5 +1,5 @@
 object Analysis {
-
+  
   def totalBytesIn(packets: List[Packet]): Long =
     packets.filter(packet => packet.direction == Direction.Inbound).map(packet => packet.length.toLong).sum
 
@@ -22,4 +22,5 @@ object Analysis {
       
   def suspectedScanners(packets: List[Packet], threshold: Int): Map[String, Set[Int]] =
     portsPerHost(packets).filter((host, hostPorts) => hostPorts.size >= threshold)
+  
 }
