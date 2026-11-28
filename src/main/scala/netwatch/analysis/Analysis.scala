@@ -1,3 +1,7 @@
+package netwatch.analysis
+
+import netwatch.model.{Direction, Packet, Protocol}
+
 object Analysis {
   
   def totalBytesIn(packets: List[Packet]): Long =

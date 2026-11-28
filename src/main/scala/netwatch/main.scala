@@ -1,3 +1,8 @@
+package netwatch
+
+import netwatch.analysis.Analysis
+import netwatch.capture.{NetworkInterfaces, PcapSource}
+import netwatch.model.Packet
 import org.apache.pekko.actor.ActorSystem
 import org.apache.pekko.actor.Status.Success
 

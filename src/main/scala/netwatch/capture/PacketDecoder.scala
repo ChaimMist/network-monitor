@@ -1,3 +1,6 @@
+package netwatch.capture
+
+import netwatch.model.{Direction, Protocol, Packet}
 import org.pcap4j.packet.{DnsPacket, DnsRDataA, DnsRDataAaaa, IcmpV4CommonPacket, IpV4Packet, IpV6Packet, TcpPacket, UdpPacket, Packet as PacketPcap}
 
 import java.net.Inet4Address
