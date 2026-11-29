@@ -14,7 +14,7 @@ import org.apache.pekko.kafka.scaladsl.Producer
 def main(): Unit = {
   given system: ActorSystem = ActorSystem("netwatch")
   import system.dispatcher
-
+  
   NetworkInterfaces.findCaptureInterface match {
     case Some(networkInterface) =>
       val myIps: Set[String] = NetworkInterfaces.getInterfaceIps(networkInterface)

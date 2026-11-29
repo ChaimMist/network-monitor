@@ -1,4 +1,4 @@
-package netwatch.capture
+package netwatch.simulation
 
 import netwatch.model.{Direction, Packet, Protocol}
 
@@ -42,7 +42,7 @@ object SampleData {
                       remotePort: Option[Int]
                     ): (String, String, Option[Int], Option[Int]) =
     direction match {
-      case Direction.Inbound                       => (remoteIp, myIp, remotePort, localPort)
+      case Direction.Inbound | Direction.Unknown => (remoteIp, myIp, remotePort, localPort)
       case Direction.Outbound | Direction.Internal => (myIp, remoteIp, localPort, remotePort)
     }
 

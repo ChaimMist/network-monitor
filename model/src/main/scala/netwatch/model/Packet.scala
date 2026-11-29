@@ -1,6 +1,11 @@
 package netwatch.model
 
-import io.circe.{Codec, Decoder, Encoder}
+import io.circe.derivation.{Configuration, ConfiguredCodec}
+import io.circe.{Decoder, Encoder}
+
+object Packet {
+  given Configuration = Configuration.default.withDefaults
+}
 
 case class Packet(timestamp: Long,
                   direction: Direction,
@@ -11,7 +16,7 @@ case class Packet(timestamp: Long,
                   srcPort: Option[Int],
                   dstPort: Option[Int],
                   dnsQuery: Option[String],
-                  dnsAnswers: List[String] = Nil) derives Codec.AsObject {
+                  dnsAnswers: List[String] = Nil) derives ConfiguredCodec {
   def remoteIp: String = direction match {
     case Direction.Inbound | Direction.Unknown => srcIp
     case Direction.Outbound | Direction.Internal => dstIp

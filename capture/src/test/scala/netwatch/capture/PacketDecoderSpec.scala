@@ -1,8 +1,8 @@
 package netwatch.capture
 
 import io.circe
-import io.circe.syntax.*
 import io.circe.parser.decode as decodeJson
+import io.circe.syntax.*
 import netwatch.model.{Direction, Packet, Protocol}
 import org.pcap4j.packet.{EthernetPacket, Packet as PacketPcap}
 import org.scalatest.funsuite.AnyFunSuite
