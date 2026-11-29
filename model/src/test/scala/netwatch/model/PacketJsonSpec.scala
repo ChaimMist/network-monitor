@@ -62,7 +62,7 @@ class PacketJsonSpec extends AnyFunSuite {
     assert(decode[Packet](broken).isLeft)
   }
 
-  test("missing optional fields decode as None and Nil defaults") {
+  test("message without dnsAnswers (old format) decodes with Nil") {
     val json =
       """{"timestamp":1,"direction":"Inbound","srcIp":"1.1.1.1","dstIp":"10.0.0.1",
         |"length":60,"protocol":"ICMP","srcPort":null,"dstPort":null,"dnsQuery":null}""".stripMargin
