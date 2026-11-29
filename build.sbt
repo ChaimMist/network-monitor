@@ -7,7 +7,10 @@ lazy val root = (project in file("."))
     name := "networkMonitor"
   )
 
-libraryDependencies += "org.apache.pekko" %% "pekko-stream" % "1.2.1"
+libraryDependencies ++=  Seq(
+  "org.apache.pekko" %% "pekko-stream" % "1.2.1",
+  "org.apache.pekko" %% "pekko-connectors-kafka" % "1.1.0"
+)
 libraryDependencies += "org.scalatest" %% "scalatest" % "3.2.20" % Test
 libraryDependencies ++= Seq(
   "org.pcap4j"       % "pcap4j-core"                 % "1.8.2",
