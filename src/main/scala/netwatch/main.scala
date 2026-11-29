@@ -1,10 +1,14 @@
 package netwatch
-import io.circe.syntax.*
 
+import io.circe.syntax.*
 import netwatch.analysis.Analysis
 import netwatch.capture.{NetworkInterfaces, PcapSource}
 import netwatch.model.Packet
+import org.apache.kafka.clients.producer.ProducerRecord
+import org.apache.kafka.common.serialization.StringSerializer
 import org.apache.pekko.actor.ActorSystem
+import org.apache.pekko.kafka.ProducerSettings
+import org.apache.pekko.kafka.scaladsl.Producer
 
 @main
 def main(): Unit = {
@@ -15,8 +19,12 @@ def main(): Unit = {
     case Some(networkInterface) =>
       val myIps: Set[String] = NetworkInterfaces.getInterfaceIps(networkInterface)
       val source = PcapSource(networkInterface, myIps)
-//      val future = source.groupedWithin(1000, 1.seconds).runForeach(seqPacket => printPacketsSummary(seqPacket.toList))
-      val future = source.runForeach(packet => println(packet.asJson.noSpaces))
+      val producerSettings: ProducerSettings[String, String] = ProducerSettings(system, new StringSerializer, new StringSerializer)
+        .withBootstrapServers("localhost:9092")
+
+      val future = source.map(packet => new ProducerRecord[String, String]("network-packets", packet.remoteIp, packet.asJson.noSpaces))
+        .runWith(Producer.plainSink(producerSettings))
+
       future.onComplete {
         case scala.util.Failure(error) =>
           println(s"Stream Failed: $error")
