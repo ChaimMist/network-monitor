@@ -1,7 +1,7 @@
 package netwatch.analysis
 
-import netwatch.capture.SampleData
 import netwatch.model.{Direction, Packet, Protocol}
+import netwatch.simulation.SampleData
 import org.scalatest.funsuite.AnyFunSuite
 
 class AnalysisSpec extends AnyFunSuite {

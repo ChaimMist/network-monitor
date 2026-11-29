@@ -1,4 +1,4 @@
-package netwatch.capture
+package netwatch.simulation
 
 import netwatch.model.{Direction, Packet, Protocol}
 
