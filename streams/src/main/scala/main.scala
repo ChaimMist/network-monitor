@@ -19,7 +19,7 @@ def streamsMain(): Unit = {
   val props = new Properties()
   val topic: String = "network-packets"
   val timeFormatter = DateTimeFormatter.ofPattern("HH:mm").withZone(ZoneId.systemDefault())
-  
+
   props.put(StreamsConfig.APPLICATION_ID_CONFIG, "netwatch-streams")
   props.put(StreamsConfig.BOOTSTRAP_SERVERS_CONFIG, "localhost:9092")
   props.put(StreamsConfig.DEFAULT_KEY_SERDE_CLASS_CONFIG, Serdes.String().getClass)
@@ -43,7 +43,7 @@ def streamsMain(): Unit = {
         .withKeySerde(Serdes.String())
         .withValueSerde(Serdes.Long()))
     .toStream
-    .foreach((remoteIp, aggregatedLength) => 
+    .foreach((remoteIp, aggregatedLength) =>
       val startTime = timeFormatter.format(remoteIp.window().startTime)
       val endTime = timeFormatter.format(remoteIp.window().endTime)
       println(f"[$startTime - $endTime]: ${remoteIp.key()}%-35s  $aggregatedLength%,10d bytes"))
