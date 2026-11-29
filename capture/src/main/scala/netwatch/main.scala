@@ -11,7 +11,7 @@ import org.apache.pekko.kafka.ProducerSettings
 import org.apache.pekko.kafka.scaladsl.Producer
 
 @main
-def main(): Unit = {
+def captureMain(): Unit = {
   given system: ActorSystem = ActorSystem("netwatch")
   import system.dispatcher
   
