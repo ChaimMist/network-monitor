@@ -7,6 +7,8 @@ services:
     volumes:
       - kafka-data:/var/lib/kafka/data
     environment:
+      CLUSTER_ID: netwatch-kafka-cluster-1
+      KAFKA_LOG_DIRS: /var/lib/kafka/data
       KAFKA_NODE_ID: 1
       KAFKA_PROCESS_ROLES: broker,controller
       KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
