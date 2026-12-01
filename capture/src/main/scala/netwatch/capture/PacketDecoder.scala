@@ -43,16 +43,18 @@ object PacketDecoder {
 
       val isSrcMine = myIps.contains(srcIp)
       val isDestMine = myIps.contains(destIp)
+      
+      val direction = (isSrcMine, isDestMine) match {
+        case (true, false) => Direction.Outbound
+        case (false, true) => Direction.Inbound
+        case (true, true) => Direction.Internal
+        case (false, false) => Direction.Unknown
+      }
 
       transportInfo.map((protocol, srcPort, destPort) =>
         Packet(
           timestamp = timestamp,
-          direction = (isSrcMine, isDestMine) match {
-            case (true, false) => Direction.Outbound
-            case (false, true) => Direction.Inbound
-            case (true, true) => Direction.Internal
-            case (false, false) => Direction.Unknown
-          },
+          direction = direction,
           srcIp = srcIp,
           dstIp = destIp,
           length = length,

@@ -1,18 +1,13 @@
-import io.circe.parser.decode
-import io.circe.syntax.*
-import netwatch.model.{HostTraffic, NamedBytes, Packet}
-import netwatch.streams.{DomainTrafficPipeline, HostTrafficPipeline, IpDomainsTable, PacketsStream}
+import netwatch.models.JsonSerde
+import netwatch.streams.*
 import org.apache.kafka.common.serialization.Serdes
-import org.apache.kafka.common.utils.Bytes
 import org.apache.kafka.streams.errors.StreamsUncaughtExceptionHandler
-import org.apache.kafka.streams.kstream.{Consumed, Grouped, Materialized, Produced, TimeWindows}
-import org.apache.kafka.streams.state.WindowStore
-import org.apache.kafka.streams.{KafkaStreams, KeyValue, StreamsBuilder, StreamsConfig}
+import org.apache.kafka.streams.state.Stores
+import org.apache.kafka.streams.{KafkaStreams, StreamsBuilder, StreamsConfig}
 
+import java.time.ZoneId
 import java.time.format.DateTimeFormatter
-import java.time.{Duration, ZoneId}
 import java.util.Properties
-import scala.jdk.CollectionConverters.*
 
 
 @main
@@ -32,13 +27,21 @@ def streamsMain(): Unit = {
   IpDomainsTable.extract(packetsFromStream)
   val ipDomainsTable = IpDomainsTable(builder)
 
+  builder.addStateStore(
+    Stores.keyValueStoreBuilder(
+      Stores.persistentKeyValueStore(PortScanDetector.StoreName),
+      Serdes.String(), JsonSerde[ScanState]
+    )
+  )
+
   HostTrafficPipeline(packetsFromStream)
   DomainTrafficPipeline(packetsFromStream, ipDomainsTable)
+  PortScansPipeline(packetsFromStream)
 
   val streams = new KafkaStreams(builder.build(), props)
 
   streams.setUncaughtExceptionHandler(error => {
-    println(s"Stream thread crashed: $error")
+    error.printStackTrace()
     StreamsUncaughtExceptionHandler.StreamThreadExceptionResponse.SHUTDOWN_CLIENT
   })
 

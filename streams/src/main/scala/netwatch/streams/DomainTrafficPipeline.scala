@@ -12,10 +12,11 @@ import java.time.Duration
 
 object DomainTrafficPipeline {
 
-  def apply(packetsStream: KStream[String, Packet], ipDomainsTable: KTable[String, String]): Unit =
+  def apply(packetsStream: KStream[String, Packet], ipDomainsTable: GlobalKTable[String, String]): Unit =
     packetsStream
-      .leftJoin(ipDomainsTable, (packet, domain) =>
-        Option(domain)
+      .leftJoin(ipDomainsTable,
+        (_: String, packet: Packet) => packet.remoteIp,
+        (packet, domain) => Option(domain)
           .map(d => NamedBytes(d, packet.length.toLong))
           .getOrElse(NamedBytes(packet.remoteIp, packet.length.toLong))
       ).selectKey((key, domainByteTuple) => domainByteTuple.name)
