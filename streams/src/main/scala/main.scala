@@ -31,7 +31,7 @@ def streamsMain(): Unit = {
     Stores.keyValueStoreBuilder(
       Stores.persistentKeyValueStore(PortScanDetector.StoreName),
       Serdes.String(), JsonSerde[ScanState]
-    )
+    ).withCachingEnabled()
   )
 
   HostTrafficPipeline(packetsFromStream)
