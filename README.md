@@ -5,8 +5,6 @@
 
 A real-time network traffic pipeline. It captures every packet on my machine, streams it through Kafka, and turns it into live metrics: bytes per host and **per website** per 30 seconds, plus port-scan alerts. Results land in Elasticsearch and are charted in Grafana.
 
-![Grafana dashboard showing traffic per 30 seconds and top domains](docs/dashboard.png)
-
 *The included Grafana dashboard: traffic per 30-second window, and the top domains by volume.*
 
 ## About this project
