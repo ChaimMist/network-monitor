@@ -22,7 +22,7 @@ def captureMain(): Unit = {
       val producerSettings: ProducerSettings[String, String] = ProducerSettings(system, new StringSerializer, new StringSerializer)
         .withBootstrapServers("localhost:9092")
 
-      val future = source.map(packet => new ProducerRecord[String, String]("network-packets", packet.remoteIp, packet.asJson.noSpaces))
+      val future = source.map(packet => new ProducerRecord[String, String]("network-packets", null, packet.timestamp, packet.remoteIp, packet.asJson.noSpaces))
         .runWith(Producer.plainSink(producerSettings))
 
       future.onComplete {

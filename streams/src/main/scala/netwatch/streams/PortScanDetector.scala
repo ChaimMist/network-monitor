@@ -50,6 +50,6 @@ class PortScanDetector extends Processor[String, java.lang.Integer, String, Port
 object PortScanDetector {
   val StoreName = "port-scan-store"
   private val WindowMs = 60_000
-  private val PortThreshold = 3
+  private val PortThreshold = 20
   private val CooldownMs = 300_000
 }
