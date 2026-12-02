@@ -22,7 +22,7 @@ object DomainTrafficPipeline {
       ).selectKey((key, domainByteTuple) => domainByteTuple.name)
       .mapValues[java.lang.Long]((key, tuple) => tuple.bytes)
       .groupByKey(Grouped.`with`(Serdes.String(), Serdes.Long()))
-      .windowedBy(TimeWindows.ofSizeWithNoGrace(Duration.ofMinutes(1)))
+      .windowedBy(TimeWindows.ofSizeWithNoGrace(Duration.ofSeconds(30)))
       .reduce((len1, len2) => len1 + len2,
         Materialized.as[String, java.lang.Long, WindowStore[Bytes, Array[Byte]]]("bytes-per-domain")
           .withKeySerde(Serdes.String())
