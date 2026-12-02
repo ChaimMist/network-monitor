@@ -28,9 +28,13 @@ object DomainTrafficPipeline {
           .withKeySerde(Serdes.String())
           .withValueSerde(Serdes.Long()))
       .toStream
-      .map((windowedKey, value) => KeyValue[String, String](
-        windowedKey.key(),
-        HostTraffic(windowedKey.key(), windowedKey.window().start(), windowedKey.window().end(), value).asJson.noSpaces))
+      .map((windowedKey, value) => {
+        val domain = windowedKey.key()
+        val start = windowedKey.window().start()
+        val end = windowedKey.window().end()
+        KeyValue.pair(
+          s"$domain@$start",
+          HostTraffic(domain, start, end, value).asJson.noSpaces)
+      })
       .to(Topics.domainTrafficTopic, Produced.`with`(Serdes.String(), Serdes.String()))
-
 }
