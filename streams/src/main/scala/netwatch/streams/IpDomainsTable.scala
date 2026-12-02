@@ -2,15 +2,15 @@ package netwatch.streams
 
 import netwatch.model.Packet
 import org.apache.kafka.common.serialization.Serdes
-import org.apache.kafka.streams.kstream.{Consumed, KStream, KTable, Produced}
+import org.apache.kafka.streams.kstream.{Consumed, GlobalKTable, KStream, KTable, Produced}
 import org.apache.kafka.streams.{KeyValue, StreamsBuilder}
 
 import scala.jdk.CollectionConverters.*
 
 object IpDomainsTable {
 
-  def apply(builder: StreamsBuilder): KTable[String, String] =
-    builder.table(Topics.ipDomainTopic, Consumed.`with`(Serdes.String(), Serdes.String()))
+  def apply(builder: StreamsBuilder): GlobalKTable[String, String] =
+    builder.globalTable(Topics.ipDomainTopic, Consumed.`with`(Serdes.String(), Serdes.String()))
 
   def extract(packetsStream: KStream[String, Packet]): Unit = {
     packetsStream
