@@ -1,0 +1,13 @@
+{
+  "index_patterns": ["domain-traffic*"],
+  "template": {
+    "mappings": {
+      "properties": {
+        "host":        { "type": "keyword" },
+        "windowStart": { "type": "date", "format": "epoch_millis" },
+        "windowEnd":   { "type": "date", "format": "epoch_millis" },
+        "bytes":       { "type": "long" }
+      }
+    }
+  }
+}
