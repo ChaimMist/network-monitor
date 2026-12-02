@@ -1,6 +1,7 @@
 # netwatch
 
-[![CI](https://github.com/YOUR_USER/networkMonitor/actions/workflows/ci.yml/badge.svg)](https://github.com/YOUR_USER/networkMonitor/actions/workflows/ci.yml)
+<img width="2218" height="798" alt="image" src="https://github.com/user-attachments/assets/19d7fca2-9ad0-46a3-a836-b4e2b1f74b7d" />
+
 
 A real-time network traffic pipeline. It captures every packet on my machine, streams it through Kafka, and turns it into live metrics: bytes per host and **per website** per 30 seconds, plus port-scan alerts. Results land in Elasticsearch and are charted in Grafana.
 
